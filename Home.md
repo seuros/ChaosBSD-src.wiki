@@ -141,6 +141,18 @@ This keeps cherry-picking simple. History is disposable: it may be rewritten, sq
 
 ---
 
+## Workflow
+
+After each reset:
+
+- Restore our README
+- Re-delete CONTRIBUTORS and any files that might trigger upstream pings
+- Remove circus
+
+When the unstable branch (default) is updated, my local Gitea instance triggers a build: it builds world, installs it, and reboots. If the build fails or the system crashes, the commit is reverted.
+
+---
+
 ## Pages
 
 - [[Driver Development Guide]]
