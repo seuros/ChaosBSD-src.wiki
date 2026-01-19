@@ -158,3 +158,4 @@ When the unstable branch (default) is updated, my local Gitea instance triggers 
 - [[Driver Development Guide]]
 - [[Hardware Compatibility]]
 - [[Contributing]]
+- [[FAQ]]
