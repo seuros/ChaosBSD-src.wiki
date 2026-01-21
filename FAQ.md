@@ -28,9 +28,9 @@ For new purchases, yes: buy supported hardware. But this doesn't help when you i
 
 ---
 
-## “This is a joke / amd64 only.”
+## "This is a joke / limited architectures."
 
-It isn’t a joke, and it isn’t a distro. It’s a working area for driver progress. amd64 is the only architecture the maintainer can test today; other maintainers can take ARM64, RISC‑V, and more as the project grows.
+It isn't a joke, and it isn't a distro. It's a working area for driver progress. amd64 and arm64 are supported today; other maintainers can take RISC‑V and more as the project grows.
 
 ---
 

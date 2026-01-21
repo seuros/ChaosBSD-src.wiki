@@ -63,11 +63,11 @@ ChaosBSD lets contributors test their specific hardware, document what works, an
 
 ---
 
-## AMD64 Only (For Now)
+## Supported Architectures
 
-ChaosBSD targets **amd64** because that's the architecture the maintainer (me) understands and can test on.
+ChaosBSD targets **amd64** and **arm64**.
 
-As this effort grows, other maintainers can take ownership of additional architectures (ARM64, RISC-V, and others).
+As this effort grows, other maintainers can take ownership of additional architectures (RISC-V and others).
 
 This isn't ideology. It's pragmatism. Drivers must be tested on real hardware by people who know the architecture. Untested drivers are worse than no drivers.
 
