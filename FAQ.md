@@ -4,7 +4,7 @@ Below are short answers to common questions raised on January 18, 2026. This pag
 
 ---
 
-## “Broken drivers, half‑working hardware, vendor trash — FreeBSD already covers that.”
+## “Broken drivers, half‑working hardware, vendor trash - FreeBSD already covers that.”
 
 FreeBSD -CURRENT accepts drivers that **behave** and complete the full lifecycle. ChaosBSD exists for drivers that **work** but are not ready for upstream yet. It is a staging ground, not a replacement.
 

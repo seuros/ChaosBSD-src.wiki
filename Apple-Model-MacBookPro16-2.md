@@ -1,8 +1,8 @@
 # MacBook Pro 16,2 (cipher)
 
-Ice Lake, T2 chip. NVMe ZFS root. BCM4364 rev 4 (b3, apple,kure) — bcfm verified with CLM blob. GENERIC_APPLE.
+Ice Lake, T2 chip. NVMe ZFS root. BCM4364 rev 4 (b3, apple,kure) - bcfm verified with CLM blob. GENERIC_APPLE.
 
-**Status: data collection pending** — needs `pciconf -lv`, `usbconfig`,
+**Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.
 
 | Device | Hardware | Driver | Status | Notes |

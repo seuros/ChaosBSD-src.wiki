@@ -2,7 +2,7 @@
 
 Haswell, MacBook Pro 13" Late 2013. Intel Iris 5100.
 
-**Status: data collection pending** — needs `pciconf -lv`, `usbconfig`,
+**Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.
 
 | Device | Hardware | Driver | Status | Notes |

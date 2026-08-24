@@ -1,8 +1,8 @@
 # Macmini6,2 (ember)
 
-Ivy Bridge i7-3615QM, 16GB. BCM4331 — bcsm verified. Cactus Ridge TB1 — FW CM verified. Multi-OS test bed.
+Ivy Bridge i7-3615QM, 16GB. BCM4331 - bcsm verified. Cactus Ridge TB1 - FW CM verified. Multi-OS test bed.
 
-**Status: data collection pending** — needs `pciconf -lv`, `usbconfig`,
+**Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.
 
 | Device | Hardware | Driver | Status | Notes |

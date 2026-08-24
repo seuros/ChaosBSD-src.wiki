@@ -2,7 +2,7 @@
 
 arm64 bring-up: AIC v2, T6000, PCIe host bridge, SPI/atopcase, DWC3 in ChaosBSD. NVMe blocked on apple_rtkit -> apple_sart -> apple_nvme.
 
-**Status: data collection pending** — needs `pciconf -lv`, `usbconfig`,
+**Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.
 
 | Device | Hardware | Driver | Status | Notes |

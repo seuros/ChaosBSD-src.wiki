@@ -1,8 +1,8 @@
 # iMac14,3 (mirage)
 
-Haswell i5-4570R, 8GB. Currently DragonFly 6.5 — document anyway.
+Haswell i5-4570R, 8GB. Currently DragonFly 6.5 - document anyway.
 
-**Status: data collection pending** — needs `pciconf -lv`, `usbconfig`,
+**Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.
 
 | Device | Hardware | Driver | Status | Notes |

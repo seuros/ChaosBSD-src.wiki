@@ -2,7 +2,7 @@
 
 Core 2 Duo T7500, 4GB. GeForce 8600M GT (no accel), AR5418 WiFi (ath, 5GHz works), msk Ethernet. GENERIC_APPLE.
 
-**Status: data collection pending** — needs `pciconf -lv`, `usbconfig`,
+**Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.
 
 | Device | Hardware | Driver | Status | Notes |

@@ -1,16 +1,27 @@
 # FireWire
 
-**Upstream status:** Yes
+**Upstream status: yes.** firewire(4) and fwohci(4) have been in FreeBSD
+for two decades and every FireWire-equipped Mac uses a standard OHCI
+controller. This subsystem needs documentation more than it needs code.
 
-fwohci(4) upstream. fwcrom snprintf cleanup pending. DV capture + AMDTP audio protocols parked (no hardware need yet).
+| Function | Driver / tool | Status |
+|---|---|---|
+| OHCI controller | fwohci(4) | works on every Mac with a port |
+| SBP-2 storage (FW disks, iPods) | sbp(4) | works |
+| IP over FireWire | fwip(4) | works, fun for machine-to-machine |
+| Target disk mode | sbp exports | a Mac in TDM appears as an SBP-2 disk, works |
+| DV capture (camcorders) | fwcontrol(8) | untested here, parked until hardware shows up |
+| AMDTP audio (FW audio interfaces) | none | parked, no hardware need |
+| FireWire iSight camera | IIDC, userland | see [[Apple-Driver-Camera]] |
 
-## Models
+## Why this page exists
 
-| Model | Hardware | Status | Notes |
-|---|---|---|---|
+Every Mac from 2000 to 2012 has FireWire, and **target disk mode** makes it
+operationally useful: hold T at power-on and the Mac becomes an SBP-2 disk
+enclosure. That is still the easiest way to image or rescue an old Mac from
+a FreeBSD box, and it exercises a code path almost nobody tests anymore.
 
-## Details
-
-*Phase 2: to be filled from project docs.*
+Cleanup in flight: fwcrom string handling modernization (shared with
+userland, so no sbuf).
 
 Back to [[Apple Hardware|Apple-Hardware]].

@@ -2,7 +2,7 @@
 
 Sandy Bridge i5-2415M, 16GB. ChaosBSD primary dev machine.
 
-**Status: data collection pending** — needs `pciconf -lv`, `usbconfig`,
+**Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.
 
 | Device | Hardware | Driver | Status | Notes |

@@ -1,8 +1,8 @@
 # iMac12,2 (anvil)
 
-Sandy Bridge, 8GB. Dual GPU: Radeon HD 6970M (BARTS) + Intel HD 3000. Light Ridge TB — FW CM verified. Dual-boots DragonFly.
+Sandy Bridge, 8GB. Dual GPU: Radeon HD 6970M (BARTS) + Intel HD 3000. Light Ridge TB - FW CM verified. Dual-boots DragonFly.
 
-**Status: data collection pending** — needs `pciconf -lv`, `usbconfig`,
+**Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.
 
 | Device | Hardware | Driver | Status | Notes |

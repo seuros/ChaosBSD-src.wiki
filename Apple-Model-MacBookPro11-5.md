@@ -2,7 +2,7 @@
 
 Haswell i7-4870HQ, 16GB. Thunderbolt 2 test machine. GENERIC_APPLE.
 
-**Status: data collection pending** — needs `pciconf -lv`, `usbconfig`,
+**Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.
 
 | Device | Hardware | Driver | Status | Notes |

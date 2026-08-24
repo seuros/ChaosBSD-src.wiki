@@ -5,9 +5,21 @@ and future sibling pages). See [[Apple Hardware Plan|Apple-Hardware-Plan]]
 for scope, phases, and upstream-porting rules.
 
 Status vocabulary everywhere: **Working / Partial / Broken / Untested / N-A**.
-
-Anything marked **ChaosBSD-only** (kwx WiFi, tb Thunderbolt, apple_bce, kgx…)
+Upstream claims on these pages are verified against FreeBSD `main` in git,
+not against forum posts or old memory. Anything marked **ChaosBSD-only**
 does NOT go to the FreeBSD wiki until it lands upstream.
+
+## The big picture
+
+```mermaid
+timeline
+    title Apple support in FreeBSD main
+    2003 : firewire(4), asmc era begins
+    2023 : atopcase(4) SPI keyboards and trackpads
+    2025 : thunderbolt(4) USB4 import
+    2026-06 : apple_bce + T2 VHCI : nvme(4) T2 ANS2 quirks
+    2026-08 : video(4) capture framework : asmc(4) runtime key autodetect
+```
 
 ## Models
 
@@ -32,18 +44,18 @@ does NOT go to the FreeBSD wiki until it lands upstream.
 
 | Subsystem | Upstream? | Page |
 |---|---|---|
-| WiFi | Partial — bwn/ath only; kwx NOT upstream | [[Apple-Driver-WiFi]] |
-| Thunderbolt | No — ChaosBSD only | [[Apple-Driver-Thunderbolt]] |
+| WiFi | Partial: ath/bwn only; kwx is ChaosBSD-only | [[Apple-Driver-WiFi]] |
+| Thunderbolt | Yes (young, USB4 import 2025) | [[Apple-Driver-Thunderbolt]] |
 | FireWire | Yes | [[Apple-Driver-FireWire]] |
-| Camera (iSight / FaceTime HD) | Mostly | [[Apple-Driver-Camera]] |
-| SMC (fans, sensors) | Yes | [[Apple-Driver-SMC]] |
-| ACPI (backlight, WoL, RTC) | Partial | [[Apple-Driver-ACPI]] |
-| T2 security chip | No — ChaosBSD only | [[Apple-Driver-T2]] |
-| Keyboard / trackpad | Yes | [[Apple-Driver-Input]] |
-| GPU / console | Via drm-kmod ports | [[Apple-Driver-GPU]] |
-| Storage (AHCI, NVMe, SD) | Partial | [[Apple-Driver-Storage]] |
+| Camera (iSight / FaceTime HD) | Framework yes; uvideo driver ChaosBSD-only | [[Apple-Driver-Camera]] |
+| SMC (fans, sensors) | Yes, incl. 2026 autodetect rework | [[Apple-Driver-SMC]] |
+| ACPI (backlight, WoL, RTC) | Partial; acpi_apple ChaosBSD-only | [[Apple-Driver-ACPI]] |
+| T2 security chip | Yes since 2026-06 (BCE + VHCI + NVMe quirks) | [[Apple-Driver-T2]] |
+| Keyboard / trackpad | Yes, all generations | [[Apple-Driver-Input]] |
+| GPU / console | Base console yes; KMS via drm-kmod ports | [[Apple-Driver-GPU]] |
+| Storage (AHCI, NVMe, SD) | Mostly yes | [[Apple-Driver-Storage]] |
 | Ethernet | Yes | [[Apple-Driver-Ethernet]] |
-| Audio | Partial | [[Apple-Driver-Audio]] |
-| Bluetooth | Partial | [[Apple-Driver-Bluetooth]] |
-| Boot / EFI | Config only | [[Apple-Driver-Boot-EFI]] |
-| Suspend / resume | Status page | [[Apple-Driver-Suspend-Resume]] |
+| Audio | Partial: pre-T2 yes, T2 open | [[Apple-Driver-Audio]] |
+| Bluetooth | Yes, patchram loading gap | [[Apple-Driver-Bluetooth]] |
+| Boot / EFI | Works with stock loader | [[Apple-Driver-Boot-EFI]] |
+| Suspend / resume | Status matrix | [[Apple-Driver-Suspend-Resume]] |

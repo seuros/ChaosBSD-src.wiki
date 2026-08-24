@@ -12,7 +12,7 @@ converted to MoinMoin markup for the FreeBSD wiki.
    and which models carry it.
 3. An index page tying models ↔ drivers together (compatibility matrix).
 4. A clean subset of that content portable to the FreeBSD wiki (no ChaosBSD-only
-   drivers in the upstream version — mark them clearly).
+   drivers in the upstream version - mark them clearly).
 
 ## Page hierarchy
 
@@ -48,18 +48,18 @@ Apple-Driver-<subsystem>.md       <- one per subsystem
 | WiFi | bwn(4), ath(4), kwx: bcsm (BCM4331 HT-PHY), bcfm (BCM43602, BCM4364+CLM blobs) | kwx mission docs |
 | Thunderbolt | tb driver, FW CM, boot-time load requirement, Light/Cactus/Falcon Ridge, XDomain | project_tb docs |
 | FireWire | fwohci(4), fwcrom, DV/AMDTP (parked) | tree + memory |
-| Camera | FireWire iSight, USB FaceTime HD (uvideo — works on crucible), T2-gated cameras (need BCE/VHCI) | crucible/video4 work |
+| Camera | FireWire iSight, USB FaceTime HD (uvideo - works on crucible), T2-gated cameras (need BCE/VHCI) | crucible/video4 work |
 | SMC | asmc(4), universal key autodetect (D56405), T2 MMIO SMC | asmc project |
 | ACPI | acpi_apple (backlight, WoL), atrtc/AWAC (D54954) | driver sources |
-| T2 | apple_bce, T2 NVMe quirks, VHCI plan, audio/camera implications | t2 status notes |
+| T2 | apple_bce + VHCI (upstream 2026-06), T2 NVMe quirks (upstream), audio/camera implications | t2 status notes |
 | Input | atopcase/SPI keyboard+trackpad, USB HID fallback | tree |
 | GPU | i915kms (gen6–gen9), radeon (incl. anvil BARTS EFI-posted fix), NVIDIA = none | anvil/flint/skylark |
-| Storage | AHCI, T2 NVMe (nvme-apple port needed), SD readers | nvme notes |
+| Storage | AHCI, T2 NVMe (ANS2 quirks upstream 2026-06), SD readers | nvme notes |
 | Ethernet | bge(4) (MPSAFE fix), msk(4) | tree |
 | Audio | snd_hda + Cirrus codecs, T2 audio path | per-model testing |
 | Bluetooth | ubt(4) on BCM USB, firmware state | per-model testing |
 | Boot/EFI | GENERIC_APPLE kernel config, EFI quirks per model | config in tree |
-| Suspend/Resume | per-model matrix — the perennial laptop question | testing needed |
+| Suspend/Resume | per-model matrix - the perennial laptop question | testing needed |
 
 ## Model page template
 
@@ -78,20 +78,20 @@ Apple-Driver-<subsystem>.md       <- one per subsystem
 (collected from the machine, trimmed)
 ```
 
-Status legend: **Working / Partial / Broken / Untested / N-A** — same
+Status legend: **Working / Partial / Broken / Untested / N-A** - same
 vocabulary the FreeBSD wiki laptop pages use.
 
 ## Phases
 
-1. **Skeleton** — index page, both templates, empty model pages. (no hardware needed)
-2. **Driver pages** — write from existing project docs and memory; mark
+1. **Skeleton** - index page, both templates, empty model pages. (no hardware needed)
+2. **Driver pages** - write from existing project docs and memory; mark
    ChaosBSD-only (kwx, kgx, apple_bce...) vs upstream (asmc, ath, fwohci...).
-3. **Model pages** — collect `pciconf -lv`, `usbconfig`, `devinfo`, dmesg from
+3. **Model pages** - collect `pciconf -lv`, `usbconfig`, `devinfo`, dmesg from
    each machine as it comes online; fill the tables. Machines currently
    offline get pages with Untested status until visited.
-4. **Matrix + review** — build the index matrix, cross-link, sanity pass.
-5. **Upstream port** — strip ChaosBSD-only content, convert Markdown →
-   MoinMoin, post to wiki.freebsd.org (manual — the wiki is behind Anubis
+4. **Matrix + review** - build the index matrix, cross-link, sanity pass.
+5. **Upstream port** - strip ChaosBSD-only content, convert Markdown →
+   MoinMoin, post to wiki.freebsd.org (manual - the wiki is behind Anubis
    bot protection and needs a wiki account; posting is done by hand).
 
 ## Upstream mapping
@@ -103,6 +103,6 @@ the framework lands.
 
 
 - Laptops → `wiki.freebsd.org/Laptops/Apple_MacBook` (existing page)
-- Mac mini / iMac are NOT laptops — propose sibling pages
+- Mac mini / iMac are NOT laptops - propose sibling pages
   (e.g. `wiki.freebsd.org/Apple` umbrella) when submitting.
 - Apple Silicon bring-up is early; document here, hold off upstreaming.

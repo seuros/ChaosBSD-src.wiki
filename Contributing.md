@@ -53,8 +53,8 @@ The bar is low, but it exists. Code must compile against FreeBSD 16-CURRENT. If 
 **7. No Unmarked Binaries**
 
 Firmware blobs are allowed but must document:
-- **Source** — where it came from
-- **License** — or explicit acknowledgment of none
+- **Source** - where it came from
+- **License** - or explicit acknowledgment of none
 
 No exceptions.
 
@@ -99,7 +99,7 @@ Upgrading is easier than backward compatibility. We don't chase old firmware bug
 1. **Fork** ChaosBSD
 2. **Branch** from `unstable`
 3. **Commit** with clear messages (what changed, what hardware, what works)
-4. **Open a PR** — describe what you tested and how
+4. **Open a PR** - describe what you tested and how
 
 PRs are merged fast. The goal is iteration, not gatekeeping.
 
