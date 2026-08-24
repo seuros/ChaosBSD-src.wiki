@@ -1,7 +1,7 @@
 # FireWire
 
 **Upstream status: yes.** firewire(4) and fwohci(4) have been in FreeBSD
-for two decades and every FireWire-equipped Mac uses a standard OHCI
+since 2002 and every FireWire-equipped Mac uses a standard OHCI
 controller. This subsystem needs documentation more than it needs code.
 
 | Function | Driver / tool | Status |
@@ -11,8 +11,9 @@ controller. This subsystem needs documentation more than it needs code.
 | IP over FireWire | fwip(4) | works, fun for machine-to-machine |
 | Target disk mode | sbp exports | a Mac in TDM appears as an SBP-2 disk, works |
 | DV capture (camcorders) | fwcontrol(8) | untested here, parked until hardware shows up |
+| FireWire iSight video | fwcam(4), video(4) backend | upstream, converted to video(4) in 2026 |
+| Apple FireWire audio (iSight mic) | fwisound(4) | upstream 2026 (protocol per Clemens Ladisch's Linux work) |
 | AMDTP audio (FW audio interfaces) | none | parked, no hardware need |
-| FireWire iSight camera | IIDC, userland | see [[Apple-Driver-Camera]] |
 
 ## Why this page exists
 

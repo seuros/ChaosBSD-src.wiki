@@ -24,21 +24,21 @@ flowchart LR
     subgraph G3["2018 to 2020, T2"]
         T2["FaceTime HD behind T2<br/>USB device on apple_bce VHCI"]
     end
-    FW --> P0["fwohci(4) + IIDC userland"]
+    FW --> P0["fwcam(4) -> video(4)<br/>mic: fwisound(4)"]
     UVC1 --> P2["uvideo(4) -> video(4) -> /dev/video0"]
     UVC2 --> P2
     T2 --> P2
 
     style P2 fill:#1a7a3a,color:#fff
-    style P0 fill:#8a6d1a,color:#fff
+    style P0 fill:#1a7a3a,color:#fff
     style RAW fill:#8a2a2a,color:#fff
 ```
 
 ## Status per generation
 
-| Generation | Hardware path | Stock FreeBSD | ChaosBSD |
+| Generation | Hardware path | Stock FreeBSD | Notes |
 |---|---|---|---|
-| External FireWire iSight (2003) | OHCI + IIDC/DCAM | fwohci(4) attaches; capture needs IIDC userland | same, museum grade |
+| External FireWire iSight (2003) | OHCI + IIDC/DCAM | fwcam(4) into video(4); mic via fwisound(4) | museum grade, but fully upstream |
 | Built-in iSight (2005 to 2008) | internal USB, needs host firmware upload | uvideo once firmware is loaded; the loader is the gap, see below | same |
 | FaceTime / FaceTime HD (2010 to 2017) | standard UVC, firmware onboard | uvideo + video(4): working, /dev/video0 verified on iMac17,1 | same |
 | T2 FaceTime HD (2018 to 2020) | USB behind BCE VHCI | VHCI landed 2026-06-14; camera path untested | test target on cipher/bastion |
@@ -55,6 +55,11 @@ the Linux ecosystem (isight-firmware-tools):
 - Warm reboot keeps the firmware; cold boot loses it.
 - Warm reboot out of macOS leaves it enumerated as 8501 but
   half-initialized: reload the firmware anyway.
+
+Upstream uvideo(4) already knows both faces of this camera: 05ac:8300 is
+listed as "Apple iSight (needs firmware)" with a reattach flag, and
+05ac:8501 carries an iSight stream-header quirk. Only the firmware
+uploader is missing.
 
 FreeBSD has no equivalent of ift-extract/ift-load. A small firmware loader
 (port or rc script) is a well-scoped project for making falcon

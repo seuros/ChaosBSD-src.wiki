@@ -28,7 +28,7 @@ flowchart LR
 | mid 2007 onward (EFI64) | starts with MacBookPro3,1 (mid 2007, verified booting loader.efi in this fleet); clean EFI64 boot from the ESP |
 | Mac Pro exception | Mac Pro 1,1 and 2,1 kept EFI32 until the 2008 Mac Pro 3,1 went EFI64 |
 | T2 (2018 to 2020) | must set reduced security + external boot in macOS Recovery first |
-| Apple Silicon | different universe (iBoot), ChaosBSD arm64 bring-up territory |
+| Apple Silicon | different universe (iBoot), experimental arm64 bring-up territory |
 
 ## Practical notes
 
@@ -45,8 +45,8 @@ flowchart LR
 
 ## Kernel configs
 
-ChaosBSD builds Apple machines with the GENERIC_APPLE config (tracked in
-the repo): GENERIC plus the Apple-relevant experimental drivers. Stock
-FreeBSD GENERIC boots the same machines, minus the extras.
+Development builds on this fleet use the GENERIC_APPLE kernel config:
+GENERIC plus the Apple-relevant experimental drivers. Stock FreeBSD
+GENERIC boots the same machines, minus the extras.
 
 Back to [[Apple Hardware|Apple-Hardware]].

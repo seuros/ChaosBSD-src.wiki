@@ -11,7 +11,7 @@ converted to MoinMoin markup for the FreeBSD wiki.
 2. One page per driver/subsystem, describing the hardware family, driver state,
    and which models carry it.
 3. An index page tying models ↔ drivers together (compatibility matrix).
-4. A clean subset of that content portable to the FreeBSD wiki (no ChaosBSD-only
+4. A clean subset of that content portable to the FreeBSD wiki (no in-development
    drivers in the upstream version - mark them clearly).
 
 ## Page hierarchy
@@ -50,7 +50,7 @@ Apple-Driver-<subsystem>.md       <- one per subsystem
 | FireWire | fwohci(4), fwcrom, DV/AMDTP (parked) | tree + memory |
 | Camera | FireWire iSight, USB FaceTime HD (uvideo - works on crucible), T2-gated cameras (need BCE/VHCI) | crucible/video4 work |
 | SMC | asmc(4), universal key autodetect (D56405), T2 MMIO SMC | asmc project |
-| ACPI | acpi_apple (backlight, WoL), atrtc/AWAC (D54954) | driver sources |
+| ACPI | acpi_apple (backlight, WoL), atrtc/AWAC (not upstream; D54954 is a separate duplicate-attach fix) | driver sources |
 | T2 | apple_bce + VHCI (upstream 2026-06), T2 NVMe quirks (upstream), audio/camera implications | t2 status notes |
 | Input | atopcase/SPI keyboard+trackpad, USB HID fallback | tree |
 | GPU | i915kms (gen6–gen9), radeon (incl. anvil BARTS EFI-posted fix), NVIDIA = none | anvil/flint/skylark |
@@ -85,19 +85,19 @@ vocabulary the FreeBSD wiki laptop pages use.
 
 1. **Skeleton** - index page, both templates, empty model pages. (no hardware needed)
 2. **Driver pages** - write from existing project docs and memory; mark
-   ChaosBSD-only (kwx, kgx, apple_bce...) vs upstream (asmc, ath, fwohci...).
+   in-development (kwx, kgx, acpi_apple...) vs upstream (asmc, ath, fwohci, apple_bce...).
 3. **Model pages** - collect `pciconf -lv`, `usbconfig`, `devinfo`, dmesg from
    each machine as it comes online; fill the tables. Machines currently
    offline get pages with Untested status until visited.
 4. **Matrix + review** - build the index matrix, cross-link, sanity pass.
-5. **Upstream port** - strip ChaosBSD-only content, convert Markdown →
+5. **Upstream port** - strip in-development content, convert Markdown →
    MoinMoin, post to wiki.freebsd.org (manual - the wiki is behind Anubis
    bot protection and needs a wiki account; posting is done by hand).
 
 ## Upstream mapping
 
-**WiFi is NOT upstream yet.** kwx and its drivers (bcsm, bcfm) exist only in
-ChaosBSD. Upstream-portable WiFi content is limited to legacy bwn(4)/ath(4)
+**WiFi is NOT upstream yet.** kwx and its drivers (bcsm, bcfm) exist only
+out-of-tree. Upstream-portable WiFi content is limited to legacy bwn(4)/ath(4)
 facts; everything kwx-related stays in the staging wiki, clearly marked, until
 the framework lands.
 

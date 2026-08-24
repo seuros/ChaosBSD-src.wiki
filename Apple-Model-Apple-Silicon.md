@@ -1,6 +1,6 @@
 # Apple Silicon (M1 / M1 Max) (j313, periscope)
 
-arm64 bring-up: AIC v2, T6000, PCIe host bridge, SPI/atopcase, DWC3 in ChaosBSD. NVMe blocked on apple_rtkit -> apple_sart -> apple_nvme.
+arm64 bring-up: AIC v2, T6000, PCIe host bridge, SPI/atopcase, DWC3 in the experimental arm64 tree. NVMe blocked on apple_rtkit -> apple_sart -> apple_nvme.
 
 **Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.

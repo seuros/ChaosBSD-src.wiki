@@ -47,7 +47,7 @@ flowchart TD
 | Camera | VHCI + UVC path | untested, see [[Apple-Driver-Camera]] |
 | Audio | BCE path | untested, see [[Apple-Driver-Audio]] |
 | Touch Bar | VHCI | untested, display side unknown |
-| WiFi BCM4364 | kwx/bcfm | ChaosBSD only, see [[Apple-Driver-WiFi]] |
+| WiFi BCM4364 | kwx/bcfm | in development, see [[Apple-Driver-WiFi]] |
 
 ## Test machines
 

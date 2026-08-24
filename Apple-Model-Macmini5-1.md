@@ -1,6 +1,6 @@
 # Macmini5,1 (cacodemon)
 
-Sandy Bridge i5-2415M, 16GB. ChaosBSD primary dev machine.
+Sandy Bridge i5-2415M, 16GB. Primary development machine.
 
 **Status: data collection pending** - needs `pciconf -lv`, `usbconfig`,
 `devinfo -rv`, dmesg from the machine.

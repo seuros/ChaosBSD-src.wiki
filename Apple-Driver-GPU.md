@@ -17,27 +17,28 @@ honest answer for servers.
 | AMD Radeon HD 6970M (BARTS) | iMac12,2 | works | radeonkms, see EFI note |
 | AMD GCN parts | MacBookPro11,5, iMac17,1 | works | amdgpu |
 | Intel UHD 630 + AMD 5xxxM | T2 machines | works | i915kms / amdgpu, untested here |
-| Apple Silicon | M1 family | ChaosBSD arm64 bring-up | no |
+| Apple Silicon | M1 family | experimental arm64 bring-up | no |
 
 ## The EFI-posted card trap (dual-GPU iMacs)
 
 Apple EFI posts the discrete card itself. Re-running the AtomBIOS ASIC init
 on an already-posted BARTS card wedges it; the fix (verified on iMac12,2)
 is to skip `atom_asic_init` when the card is EFI-posted. Ring, IB, CP, DMA
-and UVD tests pass with that change. This fix lives in ChaosBSD kgx work;
+and UVD tests pass with that change. This fix lives in the experimental kgx work;
 check drm-kmod behavior before porting the claim upstream.
 
 ## Dual-GPU muxing
 
 Dual-GPU MacBook Pros (11,5) and iMacs boot with the mux set by firmware.
-There is no gmux driver on FreeBSD, so you get whichever GPU the firmware
-selected; on most models booting third-party OSes that is the discrete one,
+There is no gmux driver on FreeBSD (linuxkpi ships only a stub
+apple-gmux.h whose detect always answers no), so you get whichever GPU
+the firmware selected; on most models booting third-party OSes that is the discrete one,
 powered up, all the time. Battery life on such laptops reflects it.
 
-## ChaosBSD: kgx
+## In development: kgx
 
-kgx is an experimental GPU framework (separate from drm-kmod). Current
-campaigns target Broadcom VideoCore (Raspberry Pi) and BARTS as a proof of
-concept. Not Apple-wiki material yet.
+kgx is an experimental out-of-tree GPU framework (separate from
+drm-kmod). Current campaigns target Broadcom VideoCore (Raspberry Pi) and
+BARTS as a proof of concept. Not Apple-wiki material yet.
 
 Back to [[Apple Hardware|Apple-Hardware]].

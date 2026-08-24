@@ -1,9 +1,10 @@
 # SMC: Fans, Sensors, Keyboard Backlight
 
 **Upstream status: yes.** asmc(4) is a long-time FreeBSD driver, and it was
-substantially modernized in main during 2026-08: sensor detection and sysctl
-registration were refactored away from static per-model tables toward
-runtime key probing (104b311a03e4 and follow-ups), system state and board
+substantially modernized in main during 2026-04 to 2026-08: the
+hardcoded model table was replaced with universal key probing
+(e7f4269dbfad, 2026-04), sensor detection and sysctl registration were
+refactored (104b311a03e4), system state and board
 identity sysctls were added (6a1bd5212f29), and MMIO backend selection was
 fixed for T2 machines (bb1e071be47f, 37826269b41b).
 
@@ -37,7 +38,7 @@ driver enumerates the keys the firmware actually exposes.
 | Temperatures | `dev.asmc.0.temp.*` | dozens of sensors on desktops |
 | Keyboard backlight | `dev.asmc.0.light.*` | laptops with backlit keyboards |
 | Ambient light sensor | `dev.asmc.0.light.*` | laptop and iMac models |
-| Board identity / system state | `dev.asmc.0.*` | added 2026 |
+| Board identity / system state | `dev.asmc.0.system.*` | added 2026: board_id (RPlt), chip_gen (RGEN), shutdown/sleep cause, power state |
 
 ## Known quirks
 

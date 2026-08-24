@@ -1,18 +1,20 @@
 # ACPI: Backlight, Wake-on-LAN, RTC
 
 **Upstream status: partial.** The backlight(9) framework is upstream. The
-Apple-specific ACPI glue (acpi_apple) is ChaosBSD-only. The atrtc AWAC/STAS
-work is in review (D54954), not in main (verified: no STAS handling in
-upstream `sys/x86/isa/atrtc.c`).
+Apple-specific ACPI glue (acpi_apple) is out-of-tree, in development, not
+yet in FreeBSD. STAS/AWAC handling is absent from upstream
+`sys/x86/isa/atrtc.c` (verified by grep); an atrtc duplicate-attachment
+fix is in review as D54954, but the AWAC work itself has no review posted
+yet.
 
 ## Pieces
 
 | Piece | What it does | Where it lives |
 |---|---|---|
 | backlight(9) | generic brightness device framework | upstream |
-| acpi_apple | display backlight + platform Wake-on-LAN via Apple ACPI methods | ChaosBSD, multi-file driver |
+| acpi_apple | display backlight + platform Wake-on-LAN via Apple ACPI methods | in development, not yet in FreeBSD |
 | acpi_video(4) | generic ACPI video extension, partial fit on Macs | upstream |
-| atrtc STAS/AWAC | AMI firmware marks the legacy RTC unusable, ACPI Wake Alarm replaces it | review D54954 |
+| atrtc STAS/AWAC | AMI firmware marks the legacy RTC unusable, ACPI Wake Alarm replaces it | not upstream, no review posted |
 | ACPI000E driver | ACPI Time and Alarm device | does not exist on FreeBSD yet, firmware is trending AWAC-only |
 
 ## Display backlight
@@ -26,8 +28,8 @@ console-only setups).
 
 Newer AMI-based firmware (and Apple firmware trends the same way) exposes
 STAS to say the legacy AT RTC is not implemented, expecting the OS to use
-the ACPI Wake Alarm (AWAC) instead. Without D54954, FreeBSD can attach a
-nonfunctional atrtc or hang probing it. This is not Apple-specific, but
+the ACPI Wake Alarm (AWAC) instead. Upstream FreeBSD does not read STAS
+and can attach a nonfunctional atrtc. This is not Apple-specific, but
 Apple hardware is where it shows up.
 
 ## Wake-on-LAN

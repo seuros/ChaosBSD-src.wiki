@@ -31,10 +31,13 @@ flowchart TD
 
 ## SPI topcase specifics
 
-atopcase(4) sits on intelspi (the Intel LPSS SPI controller) and needs the
-ACPI GPE-based interrupt path; the driver notes cover MacBookPro12,1 and
-14,1 interrupt behavior explicitly. ChaosBSD additionally carries the Apple
-Silicon SPI glue for the same protocol on M1 machines (not upstream).
+atopcase(4) sits on intelspi (the Intel LPSS SPI controller) and uses ACPI
+GPE interrupts. The Apple firmware only wires those up for hosts that
+answer `_OSI("Darwin")`, so set `hw.acpi.install_interface="Darwin"` in
+loader.conf or the topcase stays silent; the driver source and man page
+BUGS section document this against MacBookPro12,1 and 14,1. Apple Silicon
+SPI glue for the same protocol is in development out-of-tree, not yet in
+FreeBSD.
 
 ## Practical notes for the wiki
 

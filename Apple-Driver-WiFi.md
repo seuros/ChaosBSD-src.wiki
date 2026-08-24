@@ -1,8 +1,9 @@
 # WiFi
 
-**Upstream status: partial.** ath(4) and bwn(4) are in FreeBSD main. The kwx
-framework and its drivers (bcsm, bcfm) are ChaosBSD out-of-tree work and are
-NOT upstream. Do not port kwx content to the FreeBSD wiki yet.
+**Upstream status: partial.** ath(4) and bwn(4) are in FreeBSD main. The
+kwx framework and its drivers (bcsm, bcfm) are out-of-tree work in
+development and NOT in FreeBSD. Do not port kwx content to the FreeBSD
+wiki yet.
 
 Apple shipped Atheros briefly, then standardized on Broadcom for a decade.
 That single sourcing decision is why WiFi is the number one pain point for
@@ -16,10 +17,10 @@ flowchart TD
     B -->|Atheros AR5418| C["ath(4)<br/>upstream, works"]
     B -->|Broadcom| D{Generation}
     D -->|"BCM4321/4322<br/>N-PHY era"| E["bwn(4)<br/>upstream, works"]
-    D -->|"BCM4331<br/>HT-PHY, D11 rev 29"| F["bwn(4) probes it but<br/>cannot drive HT-PHY.<br/>bcsm (ChaosBSD): scan works"]
+    D -->|"BCM4331<br/>HT-PHY, D11 rev 29"| F["bwn(4) probes it but<br/>cannot drive HT-PHY.<br/>bcsm (in development):<br/>scan works"]
     D -->|"BCM4360<br/>SoftMAC, 11ac"| G["No driver anywhere.<br/>Future kwx SoftMAC target"]
-    D -->|"BCM43602<br/>FullMAC"| H["bcfm (ChaosBSD):<br/>scan + WPA2 verified"]
-    D -->|"BCM4364<br/>FullMAC, T2 era"| I["bcfm (ChaosBSD):<br/>scan + WPA2 verified,<br/>needs per-board CLM blob"]
+    D -->|"BCM43602<br/>FullMAC"| H["bcfm (in development):<br/>scan + WPA2 verified"]
+    D -->|"BCM4364<br/>FullMAC, T2 era"| I["bcfm (in development):<br/>scan + WPA2 verified,<br/>needs per-board CLM blob"]
 
     style C fill:#1a7a3a,color:#fff
     style E fill:#1a7a3a,color:#fff
@@ -38,7 +39,7 @@ flowchart TD
   is beyond what bwn implements, so there is no working WiFi on BCM4331
   with stock FreeBSD.
 
-## ChaosBSD: the kwx framework
+## In development: the kwx framework
 
 kwx is a unified WiFi framework driving both SoftMAC and FullMAC parts with
 one codebase. Per-vendor drivers plug into it:
@@ -57,12 +58,12 @@ Notes that will matter when this upstreams:
   properties (apple,lanai, apple,kure, and so on).
 - **BCM4360** (14e4:43a0, 11ac SoftMAC): no OS has a complete open driver.
   It is a planned kwx SoftMAC target, not an exclusion.
-- Firmware provenance and licensing must be documented per the ChaosBSD
-  firmware policy before any of this graduates.
+- Firmware provenance and licensing must be documented (source and
+  license per blob) before any of this graduates to FreeBSD.
 
 ## Models
 
-| Model | Chip | Stock FreeBSD | ChaosBSD |
+| Model | Chip | Stock FreeBSD | In development |
 |---|---|---|---|
 | MacBookPro3,1 | AR5418 | Working (ath) | same |
 | MacBookPro9,2 / Macmini6,2 | BCM4331 | Broken (bwn lacks HT-PHY) | bcsm: scan |
