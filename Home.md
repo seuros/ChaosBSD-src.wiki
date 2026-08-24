@@ -155,6 +155,7 @@ When the unstable branch (default) is updated, my local Gitea instance triggers 
 
 ## Pages
 
+- [[Apple Hardware|Apple-Hardware]] — models, drivers, FreeBSD wiki staging
 - [[Driver Development Guide]]
 - [[Hardware Compatibility]]
 - [[Contributing]]
