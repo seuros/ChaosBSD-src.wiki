@@ -7,7 +7,7 @@ converted to MoinMoin markup for the FreeBSD wiki.
 
 ## Goals
 
-1. One page per Apple model we own or have tested, with a per-device status table.
+1. One page per Apple model on hand or already tested, with a per-device status table.
 2. One page per driver/subsystem, describing the hardware family, driver state,
    and which models carry it.
 3. An index page tying models ↔ drivers together (compatibility matrix).
@@ -81,7 +81,7 @@ Apple-Driver-<subsystem>.md       <- one per subsystem
 Status legend: **Working / Partial / Broken / Untested / N-A** - same
 vocabulary the FreeBSD wiki laptop pages use.
 
-## Phases
+## Work order
 
 1. **Skeleton** - index page, both templates, empty model pages. (no hardware needed)
 2. **Driver pages** - write from existing project docs and memory; mark

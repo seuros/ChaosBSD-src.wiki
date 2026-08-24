@@ -55,7 +55,7 @@ flowchart TD
   BCE/NVMe/SMC validation without bricking a keyboard you need.
 - **cipher** (MacBook Pro 16,2): full laptop T2 experience, NVMe ZFS root.
 
-Phase 3 will fill validated results per machine into the model pages.
+Validated results land on the model pages as each machine gets tested.
 
 ## Firmware prerequisites
 

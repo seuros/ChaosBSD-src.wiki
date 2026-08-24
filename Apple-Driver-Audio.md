@@ -17,7 +17,7 @@ Every Intel Mac before 2018 uses Intel HDA with a Cirrus Logic codec
 | Optical out (older minis/iMacs) | works where present |
 
 Per-model `hint.hdaa` pin reconfigurations are classic FreeBSD wiki
-content; collect them during phase 3 with `sysctl dev.hdaa` dumps.
+content; collect them during model testing with `sysctl dev.hdaa` dumps.
 
 ## T2 machines
 
@@ -27,7 +27,7 @@ on top of its BCE audio queues. With apple_bce now upstream, the audio
 queue protocol is the missing piece on FreeBSD. Headphone output state on
 T2 also involves the SMC jack sense. Currently: no sound, honest status.
 
-## Testing checklist (phase 3)
+## Testing checklist (per model)
 
 - `cat /dev/sndstat`
 - speaker-test each output pin, note the hdaa nid mapping

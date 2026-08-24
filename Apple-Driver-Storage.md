@@ -25,7 +25,7 @@ The T2 NVMe controller violates the spec in specific, now-handled ways:
 - **Single MSI vector**: no per-queue interrupts.
 
 The 4K-native LBA format and the T2's dislike of being reset late in
-shutdown are the things to watch during phase 3 validation on cipher
+shutdown are the things to watch during validation on cipher
 (which runs ZFS root on this controller) and bastion.
 
 ## SD card readers

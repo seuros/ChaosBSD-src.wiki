@@ -24,7 +24,7 @@ flowchart TD
     style FW fill:#1a7a3a,color:#fff
 ```
 
-On every Intel Mac we have, the controller runs the **firmware connection
+On every Intel Mac tested so far, the controller runs the **firmware connection
 manager**: the Thunderbolt firmware enumerates the fabric and the OS mostly
 observes. Software CM (the Linux/Apple Silicon model) is future work.
 

@@ -2,7 +2,7 @@
 
 Staging area for the FreeBSD wiki (`wiki.freebsd.org/Laptops/Apple_MacBook`
 and future sibling pages). See [[Apple Hardware Plan|Apple-Hardware-Plan]]
-for scope, phases, and upstream-porting rules.
+for scope and upstream-porting rules.
 
 Status vocabulary everywhere: **Working / Partial / Broken / Untested / N-A**.
 Upstream claims on these pages are verified against FreeBSD `main` in git,

@@ -28,7 +28,7 @@ Newer AMI-based firmware (and Apple firmware trends the same way) exposes
 STAS to say the legacy AT RTC is not implemented, expecting the OS to use
 the ACPI Wake Alarm (AWAC) instead. Without D54954, FreeBSD can attach a
 nonfunctional atrtc or hang probing it. This is not Apple-specific, but
-Apple hardware is where we hit it.
+Apple hardware is where it shows up.
 
 ## Wake-on-LAN
 

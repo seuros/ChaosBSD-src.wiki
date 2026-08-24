@@ -47,7 +47,7 @@ need a userland USB proxy. What remains for full upstream camera support:
    that UVC transfers survive the BCE DMA path.
 3. FireWire iSight: only worth documenting, the hardware is museum grade.
 
-## Testing checklist (phase 3, per model)
+## Testing checklist (per model)
 
 - `usbconfig` shows the camera VID/PID (05ac:xxxx)
 - device node appears, formats list, capture one frame
