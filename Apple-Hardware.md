@@ -18,7 +18,7 @@ timeline
     2023 : atopcase(4) SPI keyboards and trackpads
     2025 : thunderbolt(4) USB4 import
     2026-06 : apple_bce + T2 VHCI : nvme(4) T2 ANS2 quirks
-    2026-08 : video(4) capture framework : asmc(4) runtime key autodetect
+    2026-08 : video(4) capture framework, uvideo(4) converted : asmc(4) runtime key autodetect
 ```
 
 ## Models
@@ -47,7 +47,7 @@ timeline
 | WiFi | Partial: ath/bwn only; kwx is ChaosBSD-only | [[Apple-Driver-WiFi]] |
 | Thunderbolt | Yes (young, USB4 import 2025) | [[Apple-Driver-Thunderbolt]] |
 | FireWire | Yes | [[Apple-Driver-FireWire]] |
-| Camera (iSight / FaceTime HD) | Framework yes; uvideo driver ChaosBSD-only | [[Apple-Driver-Camera]] |
+| Camera (iSight / FaceTime HD) | Yes: uvideo(4) + video(4), 2026 | [[Apple-Driver-Camera]] |
 | SMC (fans, sensors) | Yes, incl. 2026 autodetect rework | [[Apple-Driver-SMC]] |
 | ACPI (backlight, WoL, RTC) | Partial; acpi_apple ChaosBSD-only | [[Apple-Driver-ACPI]] |
 | T2 security chip | Yes since 2026-06 (BCE + VHCI + NVMe quirks) | [[Apple-Driver-T2]] |
