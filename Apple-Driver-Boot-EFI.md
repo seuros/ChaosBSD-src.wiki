@@ -24,8 +24,9 @@ flowchart LR
 
 | Era | Boot reality |
 |---|---|
-| 2006 to 2008 (32-bit EFI) | EFI32 on 64-bit CPUs, painful; CSM/BIOS boot often simpler |
-| 2009 to 2017 | clean EFI64 boot of loader.efi from the ESP |
+| 2006 to early 2007 (EFI32) | MacBook1,1/2,1, MacBookPro1,x/2,x, iMac4,1 to 6,1, Mac mini 1,1/2,1: 32-bit EFI even on 64-bit CPUs. CSM/BIOS boot, or an EFI32 grub handing off to a 64-bit kernel |
+| mid 2007 onward (EFI64) | starts with MacBookPro3,1 (mid 2007, verified booting loader.efi in this fleet); clean EFI64 boot from the ESP |
+| Mac Pro exception | Mac Pro 1,1 and 2,1 kept EFI32 until the 2008 Mac Pro 3,1 went EFI64 |
 | T2 (2018 to 2020) | must set reduced security + external boot in macOS Recovery first |
 | Apple Silicon | different universe (iBoot), ChaosBSD arm64 bring-up territory |
 
